@@ -59,6 +59,14 @@ class Database {
       return true;
     }
 
+    bool deleteUser(string username) {
+      try {
+        db.execute("DELETE FROM users WHERE username = (?)", username);
+      } catch (Exception) {
+        return false;
+      } return true;
+    }
+
     bool setProfileField(string username, string field, string value) {
       if (field != "bio" && field != "website") return false;
 
@@ -109,6 +117,14 @@ class Database {
       );
 
       return db.changes > 0;
+    }
+
+    bool deleteCourse(long id) {
+      try {
+        db.execute("DELETE FROM courses WHERE id = (?)", id);
+      } catch (Exception) {
+        return false;
+      } return true;
     }
 
     Nullable!Course getCourseById(long id) {

@@ -12,7 +12,9 @@ import pages.welcome;
 import pages.login;
 import pages.home;
 
-void main(string[] args) {
+import manager;
+
+int main(string[] args) {
   string configFile = "example_config.json";
   if (args.length > 2 && args[1] == "--config-path") {
     configFile = args[2];
@@ -24,6 +26,11 @@ void main(string[] args) {
   auto db = new Database(config.dbFile);
   if (config.writeLogFile) {
     log.enableWriteToFile(config.logFile);
+  }
+
+  if (args.length > 1 && args[1] == "--manager") {
+    manager.manager(db, log, config);
+    return 0;
   }
 
   auto settings = new HTTPServerSettings;
@@ -88,4 +95,6 @@ void main(string[] args) {
 
   listenHTTP(settings, router);
   runEventLoop();
+
+  return 0;
 }

@@ -25,6 +25,11 @@ class Log {
       writeln("\033[93;1mwarning\033[0m: " ~ msg);
       updateLogFile("warning", msg);
     }
+
+    void ok(string msg) {
+      writeln("\033[92;1mok\033[0m: " ~ msg);
+      updateLogFile("ok", msg);
+    }
   }
 
   private {
