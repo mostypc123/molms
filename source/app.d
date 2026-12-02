@@ -70,7 +70,7 @@ void main(string[] args) {
     }
   });
 
-  router.get("/logout", (req, res) @trusted {
+  router.post("/logout", (req, res) @trusted {
     try {
       if (req.session) {
         res.terminateSession();
